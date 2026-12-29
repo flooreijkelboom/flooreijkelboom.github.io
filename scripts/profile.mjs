@@ -20,24 +20,24 @@ const phdDescription = 'I developed variational flow matching, which extends flo
 
 const cv = [
   ['Experience', [
-    ['flame', 'Member of Technical Staff', 'Nov 2026 – present', '<a href="https://www.prometheus.ai/">Prometheus</a> · London',
+    ['flame', 'Member of Technical Staff', 'Nov 2026 – present', '<a href="https://www.prometheus.ai/">Prometheus</a> · London&nbsp;(UK)',
       'I work on foundation models for physics and engineering.'],
-    ['uva', 'PhD Candidate in Artificial Intelligence', 'Sep 2023 – present', 'University of Amsterdam',
+    ['uva', 'PhD Candidate in Artificial Intelligence', 'Sep 2023 – present', 'University of Amsterdam · Amsterdam&nbsp;(NL)',
       phdDescription],
-    ['cusp', 'Research Intern', 'Mar – Aug 2026', '<a href="https://www.cusp.ai/">CuspAI</a> · Cambridge &amp; Amsterdam',
+    ['cusp', 'Research Intern', 'Mar – Aug 2026', '<a href="https://www.cusp.ai/">CuspAI</a> · Cambridge&nbsp;(UK) &amp; Amsterdam&nbsp;(NL)',
       'I worked on joint foundation models for text and materials.'],
-    ['aims', 'Visiting Lecturer', 'March 2025', '<a href="https://ai.aims.ac.za/courses-2024-5">African Institute for Mathematical Sciences (AIMS)</a> · Cape Town, South Africa',
+    ['aims', 'Visiting Lecturer', 'March 2025', '<a href="https://ai.aims.ac.za/courses-2024-5">African Institute for Mathematical Sciences (AIMS)</a> · Cape&nbsp;Town&nbsp;(SA)',
       '<a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and I taught <em>Deep Generative Models and Generative AI</em> in the AI for Science master’s programme. We covered the full course in about a month of daily classes.'],
-    ['quva', 'Research Intern', 'Jul – Sep 2022', 'QUVA Lab · Amsterdam',
+    ['quva', 'Research Intern', 'Jul – Sep 2022', 'QUVA Lab · Amsterdam&nbsp;(NL)',
       'I worked on steerable equivariant transformers at the joint research lab of Qualcomm and the University of Amsterdam.'],
-    ['math', 'Mathematics Teacher', 'Feb 2019 – May 2021', '<a href="https://www.sslleiden.nl/">Stichting Studiebegeleiding Leiden</a> · Leiden',
+    ['math', 'Mathematics Teacher', 'Feb 2019 – May 2021', '<a href="https://www.sslleiden.nl/">Stichting Studiebegeleiding Leiden</a> · Leiden&nbsp;(NL)',
       'I taught mathematics in groups of five at SSL, the Netherlands’ foremost centre for exam preparation.']
   ]],
   ['Education', [
     ['uva', 'PhD in Artificial Intelligence', '2023 – present', 'University of Amsterdam · Generative modeling', phdDescription],
-    ['uva', 'MSc in Artificial Intelligence', '2021–2023', 'University of Amsterdam · Cum laude, honours',
+    ['uva', 'MSc in Artificial Intelligence (Cum Laude, Honors)', '2021–2023', 'University of Amsterdam',
       'I worked on geometric and topological deep learning with Erik Bekkers&nbsp;(UvA), Francesco Di Giovanni&nbsp;(Oxford), and Michael Bronstein&nbsp;(Oxford). I also built <a href="https://www.math4.ai/">Math4AI</a>, a math resource for students getting started in AI research.'],
-    ['uu', 'BSc in Artificial Intelligence', '2018–2021', 'Utrecht University · Cum laude, honours',
+    ['uu', 'BSc in Artificial Intelligence (Cum Laude, Honors)', '2018–2021', 'Utrecht University',
       'For my thesis, I studied sparse low-rank matrix decomposition for causal models under the supervision of Dr&nbsp;Thijs van Ommen&nbsp;(UU). I specialized in computer science, minored in mathematics, and chaired the AI curriculum committee for two years.']
   ]],
   ['Awards', [
