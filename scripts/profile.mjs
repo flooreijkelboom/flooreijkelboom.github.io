@@ -29,7 +29,7 @@ const cv = [
     ['aims', 'Visiting Lecturer', 'March 2025', '<a href="https://ai.aims.ac.za/courses-2024-5">African Institute for Mathematical Sciences (AIMS)</a> · Cape&nbsp;Town&nbsp;(SA)',
       '<a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and I taught <em>Deep Generative Models and Generative AI</em> in the AI for Science master’s programme. We covered the full course in about a month of daily classes.'],
     ['quva', 'Research Intern', 'Jul – Sep 2022', 'QUVA Lab · Amsterdam&nbsp;(NL)',
-      'I worked on steerable equivariant transformers at the joint research lab of Qualcomm and the University of Amsterdam.'],
+      'I worked with <a href="https://amlab.science.uva.nl/people/GabrieleCesa/">Gabriele Cesa</a> on steerable equivariant transformers at QUVA, a joint lab of Qualcomm and the University of Amsterdam.'],
     ['math', 'Mathematics Teacher', 'Feb 2019 – May 2021', '<a href="https://www.sslleiden.nl/">Stichting Studiebegeleiding Leiden</a> · Leiden&nbsp;(NL)',
       'I taught mathematics in groups of five at SSL, the Netherlands’ foremost centre for exam preparation.']
   ]],
@@ -47,6 +47,7 @@ const cv = [
 ];
 
 const symbols = {
+  quva: '<circle cx="10.9" cy="9.5" r="6.55" stroke-width="2.35"/><path fill="currentColor" stroke="none" d="M14.4 15.6 16 14.5Q19 17.3 21 20.3L18.4 22.2Q16.2 19.2 14.4 15.6ZM6.5 8.8Q6.6 5.9 10.3 4.8Q7.5 6.2 6.5 8.8ZM11.5 14.2Q15 13.2 15.3 10.3Q14.3 13 11.5 14.2Z"/>',
   math: '<path d="M18 7V4H6l7 8-7 8h12v-3" stroke-width="1.8"/>',
   flame: '<path fill="#ea6a35" d="M12 2C14 9 5 10 5 16a7 7 0 0 0 14 0c0-3-1-6-3-8 .2 2-.3 3.4-1.6 4.2C15.5 8 14.8 4.7 12 2Z"/><path fill="#ffd277" d="M12 12c.5 3.4-3 3.9-3 7a3 3 0 1 0 6 0c0-2.2-1.6-5.3-3-7Z"/>',
   fellowship: '<path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/>',
