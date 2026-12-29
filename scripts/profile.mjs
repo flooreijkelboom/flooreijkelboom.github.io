@@ -31,7 +31,7 @@ const cv = [
     ['quva', 'Research Intern', 'Jul – Sep 2022', 'QUVA Lab · Amsterdam&nbsp;(NL)',
       'I worked with <a href="https://amlab.science.uva.nl/people/GabrieleCesa/">Gabriele Cesa</a> on steerable equivariant transformers at QUVA, a joint lab of Qualcomm and the University of Amsterdam.'],
     ['math', 'Mathematics Teacher', 'Feb 2019 – May 2021', '<a href="https://www.sslleiden.nl/">Stichting Studiebegeleiding Leiden</a> · Leiden&nbsp;(NL)',
-      'I taught mathematics in groups of five at SSL, the Netherlands’ foremost centre for exam preparation.']
+      'I taught mathematics at SSL, the Netherlands’ foremost centre for exam preparation.']
   ]],
   ['Education', [
     ['uva', 'PhD in Artificial Intelligence', '2023 – present', 'University of Amsterdam · Amsterdam&nbsp;(NL)', phdDescription],
