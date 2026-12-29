@@ -34,10 +34,10 @@ const cv = [
       'I taught mathematics in groups of five at SSL, the Netherlands’ foremost centre for exam preparation.']
   ]],
   ['Education', [
-    ['uva', 'PhD in Artificial Intelligence', '2023 – present', 'University of Amsterdam · Generative modeling', phdDescription],
-    ['uva', 'MSc in Artificial Intelligence (Cum Laude, Honors)', '2021–2023', 'University of Amsterdam',
+    ['uva', 'PhD in Artificial Intelligence', '2023 – present', 'University of Amsterdam · Amsterdam&nbsp;(NL)', phdDescription],
+    ['uva', 'MSc in Artificial Intelligence (Cum Laude, Honors)', '2021–2023', 'University of Amsterdam · Amsterdam&nbsp;(NL)',
       'I worked on geometric and topological deep learning with Erik Bekkers&nbsp;(UvA), Francesco Di Giovanni&nbsp;(Oxford), and Michael Bronstein&nbsp;(Oxford). I also built <a href="https://www.math4.ai/">Math4AI</a>, a math resource for students getting started in AI research.'],
-    ['uu', 'BSc in Artificial Intelligence (Cum Laude, Honors)', '2018–2021', 'Utrecht University',
+    ['uu', 'BSc in Artificial Intelligence (Cum Laude, Honors)', '2018–2021', 'Utrecht University · Utrecht&nbsp;(NL)',
       'For my thesis, I studied sparse low-rank matrix decomposition for causal models under the supervision of Dr&nbsp;Thijs van Ommen&nbsp;(UU). I specialized in computer science, minored in mathematics, and chaired the AI curriculum committee for two years.']
   ]],
   ['Awards', [
