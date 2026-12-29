@@ -1,0 +1,383 @@
+[
+  {
+    "title": "Categorical Drifting Models",
+    "venue": "ICLR 2027",
+    "authors": [
+      "Floor Eijkelboom",
+      "Nabil Iqbal",
+      "Max Welling",
+      "Jan-Willem van de Meent"
+    ],
+    "url": "https://openreview.net/forum?id=rKqrMInL2d",
+    "status": "Accepted"
+  },
+  {
+    "title": "One-Step Generation via Riemannian Wasserstein Gradient Flows",
+    "venue": "ICLR 2027",
+    "authors": [
+      "David Li",
+      "Chanhyuk Lee",
+      "Jaehoon Yoo",
+      "Nikita Gushchin",
+      "Floor Eijkelboom",
+      "Eric Moulines",
+      "Maxim Panov",
+      "Alexander Korotin",
+      "Seunghoon Hong",
+      "Jinwoo Kim"
+    ],
+    "url": "https://arxiv.org/abs/2610.04454",
+    "status": "Accepted"
+  },
+  {
+    "title": "Self-conditioned Flow Map Language Models via Fixed-point Flows",
+    "venue": "ICLR 2027",
+    "authors": [
+      "Jaehoon Yoo",
+      "Wonjung Kim",
+      "Floor Eijkelboom",
+      "Chanhyuk Lee",
+      "Nicholas M. Boffi",
+      "Seunghoon Hong",
+      "Jinwoo Kim"
+    ],
+    "url": "https://arxiv.org/abs/2607.00714",
+    "status": "Accepted",
+    "equalContribution": [
+      "Jaehoon Yoo",
+      "Wonjung Kim"
+    ],
+    "equalAdvising": [
+      "Seunghoon Hong",
+      "Jinwoo Kim"
+    ]
+  },
+  {
+    "title": "Thinking with Looped Flows",
+    "venue": "ICLR 2027",
+    "authors": [
+      "Ayhan Suleymanzade",
+      "Chanhyuk Lee",
+      "Floor Eijkelboom",
+      "Nicholas M. Boffi",
+      "İsmail İlkan Ceylan",
+      "Jinwoo Kim"
+    ],
+    "url": "https://arxiv.org/abs/2609.11801",
+    "status": "Accepted",
+    "equalAdvising": [
+      "İsmail İlkan Ceylan",
+      "Jinwoo Kim"
+    ]
+  },
+  {
+    "title": "Kernel-Gradient Drifting Models",
+    "venue": "NeurIPS 2026",
+    "authors": [
+      "Maria Esteban-Casadevall",
+      "Jorge Carrasco-Pollo",
+      "Max Welling",
+      "Jan-Willem van de Meent",
+      "Erik J. Bekkers",
+      "Floor Eijkelboom"
+    ],
+    "url": "https://arxiv.org/abs/2605.10727",
+    "equalContribution": [
+      "Maria Esteban-Casadevall",
+      "Jorge Carrasco-Pollo"
+    ]
+  },
+  {
+    "title": "Follow the Mean: Reference-Guided Flow Matching",
+    "venue": "NeurIPS 2026",
+    "authors": [
+      "Pedro M. P. Curvo",
+      "Maksim Zhdanov",
+      "Floor Eijkelboom",
+      "Jan-Willem van de Meent"
+    ],
+    "url": "https://arxiv.org/abs/2605.10302",
+    "equalContribution": [
+      "Maksim Zhdanov",
+      "Floor Eijkelboom"
+    ]
+  },
+  {
+    "title": "Categorical Flow Maps",
+    "venue": "ICML 2026",
+    "authors": [
+      "Daan Roos",
+      "Oscar Davis",
+      "Floor Eijkelboom",
+      "Michael M. Bronstein",
+      "Max Welling",
+      "İsmail İlkan Ceylan",
+      "Luca Ambrogioni",
+      "Jan-Willem van de Meent"
+    ],
+    "url": "https://proceedings.mlr.press/v306/roos26a.html",
+    "equalContribution": [
+      "Daan Roos",
+      "Oscar Davis",
+      "Floor Eijkelboom"
+    ]
+  },
+  {
+    "title": "Discovering Symmetry Groups with Flow Matching",
+    "venue": "ICML 2026",
+    "authors": [
+      "Yuxuan Chen",
+      "Jung Yeon Park",
+      "Floor Eijkelboom",
+      "Jianke Yang",
+      "Jan-Willem van de Meent",
+      "Lawson L.S. Wong",
+      "Robin Walters"
+    ],
+    "url": "https://proceedings.mlr.press/v306/chen26dg.html",
+    "equalContribution": [
+      "Yuxuan Chen",
+      "Jung Yeon Park"
+    ]
+  },
+  {
+    "title": "Riemannian Variational Flow Matching for Material and Protein Design",
+    "venue": "ICLR 2026",
+    "authors": [
+      "Olga Zaghen",
+      "Floor Eijkelboom",
+      "Alison Pouplin",
+      "Cong Liu",
+      "Max Welling",
+      "Jan-Willem van de Meent",
+      "Erik J. Bekkers"
+    ],
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/39c5871aa13be86ab978cba7069cbcec-Abstract-Conference.html",
+    "equalContribution": [
+      "Floor Eijkelboom",
+      "Alison Pouplin"
+    ]
+  },
+  {
+    "title": "Purrception: Variational Flow Matching for Vector-Quantized Image Generation",
+    "venue": "ICLR 2026",
+    "authors": [
+      "Răzvan-Andrei Matișan",
+      "Tao Hu",
+      "Grigory Bartosh",
+      "Björn Ommer",
+      "Cees G. M. Snoek",
+      "Max Welling",
+      "Jan-Willem van de Meent",
+      "Mohammad Mahdi Derakhshani",
+      "Floor Eijkelboom"
+    ],
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/9d8cf1247786d6dfeefeeb53b8b5f6d7-Abstract-Conference.html",
+    "equalContribution": [
+      "Mohammad Mahdi Derakhshani",
+      "Floor Eijkelboom"
+    ],
+    "contributionNote": "Equal contribution as last authors"
+  },
+  {
+    "title": "Flow Matching for Tabular Data Synthesis",
+    "venue": "TMLR 2026",
+    "authors": [
+      "Bahrul Ilmi Nasution",
+      "Floor Eijkelboom",
+      "Mark Elliot",
+      "Richard Allmendinger",
+      "Christian A. Naesseth"
+    ],
+    "url": "https://arxiv.org/abs/2512.00698"
+  },
+  {
+    "title": "Pawsterior: Variational Flow Matching for Structured Simulation-Based Inference",
+    "venue": "ICLR 2026 · GRaM",
+    "authors": [
+      "Jorge Carrasco-Pollo",
+      "Floor Eijkelboom",
+      "Jan-Willem van de Meent"
+    ],
+    "url": "https://proceedings.mlr.press/v326/carrasco-pollo26a.html",
+    "status": "Workshop",
+    "equalContribution": [
+      "Jorge Carrasco-Pollo",
+      "Floor Eijkelboom"
+    ]
+  },
+  {
+    "title": "Controlled Generation with Equivariant Variational Flow Matching",
+    "venue": "ICML 2025",
+    "authors": [
+      "Floor Eijkelboom",
+      "Heiko Zimmermann",
+      "Sharvaree Vadgama",
+      "Erik J. Bekkers",
+      "Max Welling",
+      "Christian A. Naesseth",
+      "Jan-Willem van de Meent"
+    ],
+    "url": "https://proceedings.mlr.press/v267/eijkelboom25a.html",
+    "equalContribution": [
+      "Christian A. Naesseth",
+      "Jan-Willem van de Meent"
+    ]
+  },
+  {
+    "title": "Exponential Family Variational Flow Matching for Tabular Data Generation",
+    "venue": "ICML 2025",
+    "authors": [
+      "Andrés Guzmán-Cordero",
+      "Floor Eijkelboom",
+      "Jan-Willem van de Meent"
+    ],
+    "url": "https://proceedings.mlr.press/v267/guzman-cordero25a.html",
+    "equalContribution": [
+      "Andrés Guzmán-Cordero",
+      "Floor Eijkelboom"
+    ]
+  },
+  {
+    "title": "Variational Flow Matching for Graph Generation",
+    "venue": "NeurIPS 2024",
+    "authors": [
+      "Floor Eijkelboom",
+      "Grigory Bartosh",
+      "Christian A. Naesseth",
+      "Max Welling",
+      "Jan-Willem van de Meent"
+    ],
+    "url": "https://papers.nips.cc/paper_files/paper/2024/hash/15b780350b302a1bf9a3bd273f5c15a4-Abstract-Conference.html",
+    "equalContribution": [
+      "Floor Eijkelboom",
+      "Grigory Bartosh"
+    ]
+  },
+  {
+    "title": "Clifford Group Equivariant Simplicial Message Passing Networks",
+    "venue": "ICLR 2024",
+    "authors": [
+      "Cong Liu",
+      "David Ruhe",
+      "Floor Eijkelboom",
+      "Patrick Forré"
+    ],
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/83ae75c127e2a3ea3315379020f8c19f-Abstract-Conference.html",
+    "equalContribution": [
+      "Cong Liu",
+      "David Ruhe"
+    ]
+  },
+  {
+    "title": "E(n) Equivariant Message Passing Cellular Networks",
+    "venue": "ICML 2024 · GRaM",
+    "authors": [
+      "Veljko Kovač",
+      "Erik J. Bekkers",
+      "Pietro Liò",
+      "Floor Eijkelboom"
+    ],
+    "url": "https://arxiv.org/abs/2406.03145",
+    "status": "Workshop"
+  },
+  {
+    "title": "E(n) Equivariant Message Passing Simplicial Networks",
+    "venue": "ICML 2023",
+    "authors": [
+      "Floor Eijkelboom",
+      "Rob Hesselink",
+      "Erik J. Bekkers"
+    ],
+    "url": "https://proceedings.mlr.press/v202/eijkelboom23a.html"
+  },
+  {
+    "title": "Can Strong Structural Encoding Reduce the Importance of Message Passing?",
+    "venue": "TAG-ML 2023",
+    "authors": [
+      "Floor Eijkelboom",
+      "Erik J. Bekkers",
+      "Michael M. Bronstein",
+      "Francesco Di Giovanni"
+    ],
+    "url": "https://proceedings.mlr.press/v221/eijkelboom23a.html",
+    "status": "Workshop"
+  },
+  {
+    "title": "C-3PO: Towards Rotation Equivariant Feature Detection and Description",
+    "venue": "ECCV 2022 · VIPriors",
+    "authors": [
+      "Piyush Bagad",
+      "Floor Eijkelboom",
+      "Mark Fokkema",
+      "Danilo de Goede",
+      "Paul Hilders",
+      "Miltiadis Kofinas"
+    ],
+    "url": "https://link.springer.com/chapter/10.1007/978-3-031-25069-9_44",
+    "status": "Workshop",
+    "equalContribution": [
+      "Piyush Bagad",
+      "Floor Eijkelboom",
+      "Mark Fokkema",
+      "Danilo de Goede",
+      "Paul Hilders"
+    ],
+    "contributionNote": "Roughly equal contribution"
+  },
+  {
+    "title": "Self-Supervised Camera-Controllable World Models with Latent Transform Attention",
+    "venue": "arXiv 2026",
+    "authors": [
+      "Youngjoon Jeong",
+      "Hyunwoo Ryu",
+      "Jinwoo Kim",
+      "Thomas W. Mitchel",
+      "Floor Eijkelboom",
+      "Gihoon Kim",
+      "Takeru Miyato",
+      "Vincent Sitzmann",
+      "Taesup Kim"
+    ],
+    "url": "https://arxiv.org/abs/2612.15909",
+    "status": "Preprint",
+    "equalContribution": [
+      "Youngjoon Jeong",
+      "Hyunwoo Ryu"
+    ],
+    "equalAdvising": [
+      "Vincent Sitzmann",
+      "Taesup Kim"
+    ]
+  },
+  {
+    "title": "Reward-Tilted Noise for Generative Robot Policies",
+    "venue": "arXiv 2026",
+    "authors": [
+      "Orin Pechler",
+      "Pedro M. P. Curvo",
+      "Abhi Gupta",
+      "Cees G. M. Snoek",
+      "Jan-Willem van de Meent",
+      "Floor Eijkelboom"
+    ],
+    "url": "https://arxiv.org/abs/2612.03730",
+    "status": "Preprint",
+    "equalContribution": [
+      "Orin Pechler",
+      "Pedro M. P. Curvo"
+    ]
+  },
+  {
+    "title": "A Survey on Continuous Diffusion and Flow Language Models",
+    "venue": "alphaXiv 2026",
+    "authors": [
+      "Sophia Tang",
+      "Chanhyuk Lee",
+      "Floor Eijkelboom",
+      "Jinwoo Kim"
+    ],
+    "url": "https://www.alphaxiv.org/abs/2611.continuous-diffusion-flow-language-models",
+    "status": "Preprint"
+  }
+]

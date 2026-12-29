@@ -1,3 +1,4 @@
+import { profilePages } from './profile.mjs';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
@@ -15,6 +16,7 @@ const favicon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://w
 
 function shell(page, title, description, content) {
   const path = page === 'main' ? '/' : `/${page}/`;
+  const inner = page === 'resume';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -38,7 +40,7 @@ function shell(page, title, description, content) {
 <body class="page-${page}">
   <a class="skip-link" href="#content">Skip to content</a>
   <div class="site-wrap">
-    <header class="site-header">
+    <header class="${inner ? 'inner-header' : 'site-header'}">${inner ? '<a class="home-link" href="/">← &nbsp; Floor Eijkelboom</a>' : ''}
       <div class="header-right">
         <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
           <svg class="moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.1 14.2A8.5 8.5 0 0 1 9.8 3.9a8.5 8.5 0 1 0 10.3 10.3Z"/></svg>
@@ -47,7 +49,7 @@ function shell(page, title, description, content) {
       </div>
     </header>
     <main id="content" tabindex="-1">${content}</main>
-    <footer class="site-footer">${page === 'main' ? '' : '<span>Amsterdam, the Netherlands</span>'}<span>© ${new Date().getFullYear()} Floor Eijkelboom</span></footer>
+    <footer class="site-footer">${inner ? '<a href="/">Home</a>' : page === 'main' ? '' : '<span>Amsterdam, the Netherlands</span>'}<span>© ${new Date().getFullYear()} Floor Eijkelboom</span></footer>
   </div>
 </body>
 </html>\n`;
@@ -60,6 +62,7 @@ const home = `<section class="home-intro" aria-labelledby="name">
     <p class="bio">I’m a Member of Technical Staff at <a href="https://www.prometheus.ai/">Prometheus</a> and a PhD candidate at the University of Amsterdam, where I work on generative modeling with <a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and <a href="https://amlab.science.uva.nl/people/MaxWelling/">Max Welling</a>. I’m interested in ideas that travel between physics and machine learning — using insights from physics to build and understand generative models, and in turn using those models to study the physical world.</p>
     <p class="bio">During my PhD, I developed variational flow matching, which extends flow matching to discrete data such as text and molecules. That line of work has since found its way into flow-based foundation models for continuous language modeling (e.g., <a href="https://bfl.ai/research/flung">FLUNG-8B</a>) and picked up a <a href="https://blog.google/company-news/outreach-and-initiatives/google-org/phd-fellows-2026/">Google PhD Fellowship</a> in 2026. I also interned at <a href="https://www.cusp.ai/">CuspAI</a>, working on joint models of text and materials.</p>
     <ul class="profile-links" aria-label="Profiles">
+      <li><a href="/resume/">Résumé</a></li>
       <li><a href="${scholar}">Google Scholar</a></li>
       <li><a href="https://x.com/FEijkelboom">X</a></li>
     </ul>
@@ -75,7 +78,14 @@ const home = `<section class="home-intro" aria-labelledby="name">
 await mkdir(out, {recursive:true});
 await writeFile(new URL('index.html', out), shell('main', 'Floor Eijkelboom', 'Floor Eijkelboom is a Member of Technical Staff at Prometheus and a PhD candidate in generative modeling at the University of Amsterdam.', home));
 
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/'].map(path=>`<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>\n`;
+const pages = profilePages(scholar);
+for (const [slug, title, description, body] of pages) {
+  const dir = new URL(slug + '/', out);
+  await mkdir(dir, {recursive:true});
+  await writeFile(new URL('index.html', dir), shell(slug, title + ' — Floor Eijkelboom', description, `<div class="profile-page">${body}</div>`));
+}
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', ...pages.map(([slug]) => '/' + slug + '/')].map(path=>`<url><loc>${origin}${path}</loc></url>`).join('')}</urlset>\n`;
 await writeFile(new URL('sitemap.xml',out),sitemap);
 await writeFile(new URL('robots.txt',out),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 await writeFile(new URL('.nojekyll',out),'');
