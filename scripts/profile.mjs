@@ -16,33 +16,57 @@ function publication({ title, url, venue, authors, status, equalContribution = [
   </article>`;
 }
 
+const phdDescription = 'I developed variational flow matching, which extends flow matching to discrete data such as text and molecules. The method now underpins continuous diffusion and flow models for text. My supervisors are <a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and <a href="https://amlab.science.uva.nl/people/MaxWelling/">Max Welling</a>.';
+
 const cv = [
   ['Experience', [
-    ['Prometheus', 'Nov 2026 – present', 'Member of Technical Staff · London', 'https://www.prometheus.ai/',
+    ['flame', 'Member of Technical Staff', 'Nov 2026 – present', '<a href="https://www.prometheus.ai/">Prometheus</a> · London',
       'I work on foundation models for physics and engineering.'],
-    ['CuspAI', 'Mar – Aug 2026', 'Research intern', 'https://www.cusp.ai/',
+    ['uva', 'PhD Candidate in Artificial Intelligence', 'Sep 2023 – present', 'University of Amsterdam',
+      phdDescription],
+    ['cusp', 'Research Intern', 'Mar – Aug 2026', '<a href="https://www.cusp.ai/">CuspAI</a> · Cambridge &amp; Amsterdam',
       'I worked on joint foundation models for text and materials.'],
-    ['QUVA Lab', 'Jul – Sep 2022', 'Research intern · Qualcomm and the University of Amsterdam', '',
-      'I worked on steerable equivariant transformers.']
+    ['aims', 'Visiting Lecturer', 'March 2025', '<a href="https://ai.aims.ac.za/courses-2024-5">African Institute for Mathematical Sciences (AIMS)</a> · Cape Town, South Africa',
+      '<a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and I taught <em>Deep Generative Models and Generative AI</em> in the AI for Science master’s programme. We covered the full course in about a month of daily classes.'],
+    ['quva', 'Research Intern', 'Jul – Sep 2022', 'QUVA Lab · Amsterdam',
+      'I worked on steerable equivariant transformers at the joint research lab of Qualcomm and the University of Amsterdam.'],
+    ['math', 'Mathematics Teacher', 'Feb 2019 – May 2021', '<a href="https://www.sslleiden.nl/">Stichting Studiebegeleiding Leiden</a> · Leiden',
+      'I taught mathematics in groups of five at SSL, the Netherlands’ foremost centre for exam preparation.']
   ]],
   ['Education', [
-    ['University of Amsterdam', 'Sep 2023 – present', 'PhD candidate in Artificial Intelligence', '', 'I developed variational flow matching, which extends flow matching to discrete data such as text and molecules. The method now underpins continuous diffusion and flow models for text. My supervisors are <a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and <a href="https://amlab.science.uva.nl/people/MaxWelling/">Max Welling</a>.'],
-    ['University of Amsterdam', '2021–2023', 'MSc in Artificial Intelligence · Cum laude, honours', '',
-      'My thesis explored the role of topology in graph neural networks. I also built <a href="https://www.math4.ai/">Math4AI</a>, a math resource for students getting started in AI research.'],
-    ['Utrecht University', '2018–2021', 'BSc in Artificial Intelligence · Cum laude, honours', '',
-      'I specialized in computer science and minored in mathematics. I also chaired the AI curriculum committee for two years.']
+    ['uva', 'PhD in Artificial Intelligence', '2023 – present', 'University of Amsterdam · Generative modeling', phdDescription],
+    ['uva', 'MSc in Artificial Intelligence', '2021–2023', 'University of Amsterdam · Cum laude, honours',
+      'I worked on geometric and topological deep learning with Erik Bekkers&nbsp;(UvA), Francesco Di Giovanni&nbsp;(Oxford), and Michael Bronstein&nbsp;(Oxford). I also built <a href="https://www.math4.ai/">Math4AI</a>, a math resource for students getting started in AI research.'],
+    ['uu', 'BSc in Artificial Intelligence', '2018–2021', 'Utrecht University · Cum laude, honours',
+      'For my thesis, I studied sparse low-rank matrix decomposition for causal models under the supervision of Dr&nbsp;Thijs van Ommen&nbsp;(UU). I specialized in computer science, minored in mathematics, and chaired the AI curriculum committee for two years.']
   ]],
   ['Awards', [
-    ['Google PhD Fellowship', '2026', 'Machine Learning and ML Foundations', 'https://blog.google/company-news/outreach-and-initiatives/google-org/phd-fellows-2026/']
+    ['fellowship', '<a href="https://blog.google/company-news/outreach-and-initiatives/google-org/phd-fellows-2026/">Google PhD Fellowship</a>', '2026', 'Machine Learning and ML Foundations'],
+    ['review', 'Reviewer awards', '', '<span>ICML 2026 Gold Reviewer</span> <span>NeurIPS 2025 Top Reviewer</span>']
   ]]
 ];
 
+const symbols = {
+  math: '<path d="M18 7V4H6l7 8-7 8h12v-3" stroke-width="1.8"/>',
+  flame: '<path fill="#ea6a35" d="M12 2C14 9 5 10 5 16a7 7 0 0 0 14 0c0-3-1-6-3-8 .2 2-.3 3.4-1.6 4.2C15.5 8 14.8 4.7 12 2Z"/><path fill="#ffd277" d="M12 12c.5 3.4-3 3.9-3 7a3 3 0 1 0 6 0c0-2.2-1.6-5.3-3-7Z"/>',
+  fellowship: '<path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/>',
+  review: '<circle cx="12" cy="9" r="6.5"/><path d="m9.5 9 1.7 1.7 3.6-3.6M8 14.3 6.5 22l5.5-3 5.5 3-1.5-7.7"/>'
+};
+
+function marker(key) {
+  const icon = symbols[key]
+    ? `<svg viewBox="0 0 24 24" fill="none" stroke="${key === 'flame' ? 'none' : 'currentColor'}" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">${symbols[key]}</svg>`
+    : `<img src="/assets/logos/${key}.${key === 'uu' ? 'jpg' : 'png'}" alt="">`;
+  return `<span aria-hidden="true" class="cv-marker marker-${key}">${icon}</span>`;
+}
+
 export function profilePages(scholar) {
   const section = (name, body, note = '') => `<section class="section-grid"><div class="section-label"><h2 class="section-title">${name}</h2>${note}</div><div>${body}</div></section>`;
-  const resume = cv.map(([name, rows]) => section(name, rows.map(([title, dates, role, link, note]) =>
-    `<article class="cv-entry">
-      <div class="entry-heading"><h3>${link ? `<a href="${link}">${title}</a>` : title}</h3>${dates ? `<span class="date">${dates}</span>` : ''}</div>
-      ${role ? `<p>${role}</p>` : ''}${note ? `<p class="note">${note}</p>` : ''}
+  const resume = cv.map(([name, rows]) => section(name, rows.map(([icon, title, dates, detail, note]) =>
+    `<article class="cv-entry cv-item${name === 'Awards' ? '' : ' timeline-item'}">
+      ${marker(icon)}
+      <div class="entry-heading"><h3>${title}</h3>${dates ? `<span class="date">${dates}</span>` : ''}</div>
+      <p class="cv-detail">${detail}</p>${note ? `<p class="note">${note}</p>` : ''}
     </article>`).join('\n'))).join('\n');
 
   const published = papers.filter(p => p.status !== 'Preprint');

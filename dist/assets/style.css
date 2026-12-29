@@ -252,3 +252,82 @@ main { flex: 1; }
 @media print {
   .section-label .contribution-note { font-size: 8pt; margin: 0 0 8pt; }
 }
+
+/* The connector spans the variable-height entry and the gap to the next mark. */
+.cv-item {
+  --mark: 2.75rem;
+  --gutter: 1rem;
+  --spacing: 1.9rem;
+  position: relative;
+  padding-inline-start: calc(var(--mark) + var(--gutter));
+}
+.profile-page .cv-item + .cv-item { margin-top: var(--spacing); }
+.cv-marker {
+  position: absolute;
+  inset: .15rem auto auto 0;
+  display: grid;
+  place-items: center;
+  grid-template: 100% / 100%;
+  width: var(--mark);
+  height: var(--mark);
+  border-radius: 23%;
+  overflow: hidden;
+  color: var(--accent);
+  background: color-mix(in srgb, currentColor 8%, var(--paper));
+}
+.cv-marker svg { width: 63%; height: 63%; }
+.cv-marker img { width: 100%; }
+.marker-flame { background: #261b17; }
+.marker-flame svg { width: 73%; height: 73%; }
+.marker-uva { background: black; }
+.marker-uva img { width: 83%; }
+.marker-math { color: white; background: #185385; }
+.marker-aims { background: white; }
+.marker-uu { border-radius: 50%; background: white; }
+/* Centre the 756px seal at (408, 398) in the 800px Utrecht image. */
+.marker-uu img {
+  position: absolute;
+  max-width: none;
+  width: 105.82%;
+  left: -3.97%;
+  top: -2.65%;
+}
+.marker-quva { background: white; }
+/* Frame the Q in the 1080 × 612 wordmark and exclude the adjacent letters. */
+.marker-quva img {
+  position: absolute;
+  max-width: none;
+  width: 385.71%;
+  left: -82.14%;
+  top: -63.39%;
+  clip-path: polygon(0 0, 42% 0, 42% 62%, 46% 62%, 46% 100%, 0 100%);
+}
+.timeline-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--mark) + .65rem);
+  bottom: calc(.35rem - var(--spacing));
+  left: calc(var(--mark) / 2);
+  border-left: 1px solid var(--rule);
+}
+.profile-page .cv-item .entry-heading { flex-wrap: wrap; gap: .05rem .8rem; }
+.profile-page .cv-item .note { margin-top: .36rem; }
+.cv-detail a { color: inherit; text-underline-offset: .2em; }
+.cv-detail a:hover { color: var(--accent); }
+.marker-review ~ .cv-detail { container-type: inline-size; }
+.cv-detail span { display: block; }
+@container (min-width: 26rem) {
+  .cv-detail span { display: inline; }
+  .cv-detail span + span::before { content: '· '; }
+}
+@media screen and (max-width: 550px) {
+  .cv-item { --mark: 2.125rem; --gutter: .75rem; --spacing: 1.6rem; }
+  .profile-page .cv-item .entry-heading { align-items: flex-start; flex-direction: column; }
+  .profile-page .cv-item .date { order: -1; }
+  .profile-page .cv-item .cv-detail { font-size: .94rem; }
+}
+@media print {
+  .cv-item { --mark: 22pt; --gutter: 8pt; }
+  .timeline-item::after { display: none; }
+  .cv-marker { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
