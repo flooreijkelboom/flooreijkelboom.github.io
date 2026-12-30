@@ -16,32 +16,32 @@ function publication({ title, url, venue, authors, status, equalContribution = [
   </article>`;
 }
 
-const phdDescription = 'I developed variational flow matching, which extends flow matching to discrete data such as text and molecules. The method now underpins continuous diffusion and flow models for text. My supervisors are <a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and <a href="https://amlab.science.uva.nl/people/MaxWelling/">Max Welling</a>.';
+const phdDescription = 'I developed variational flow matching, which extends flow matching to discrete data such as text and molecules. The method has since been adopted in continuous diffusion and flow models for language. My supervisors are <a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and <a href="https://amlab.science.uva.nl/people/MaxWelling/">Max Welling</a>.';
 
 const cv = [
-  ['Experience', [
+  ['Experience &amp; Education', [
     ['flame', 'Member of Technical Staff', 'Nov 2026 – present', '<a href="https://www.prometheus.ai/">Prometheus</a> · London&nbsp;(UK)',
       'I work on foundation models for physics and engineering.'],
     ['uva', 'PhD Candidate in Artificial Intelligence', 'Sep 2023 – present', 'University of Amsterdam · Amsterdam&nbsp;(NL)',
-      phdDescription],
-    ['cusp', 'Research Intern', 'Mar – Aug 2026', '<a href="https://www.cusp.ai/">CuspAI</a> · Cambridge&nbsp;(UK) &amp; Amsterdam&nbsp;(NL)',
-      'I worked on joint foundation models for text and materials.'],
-    ['aims', 'Visiting Lecturer', 'March 2025', '<a href="https://ai.aims.ac.za/courses-2024-5">African Institute for Mathematical Sciences (AIMS)</a> · Cape&nbsp;Town&nbsp;(SA)',
-      '<a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and I taught <em>Deep Generative Models and Generative AI</em> in the AI for Science master’s programme. We covered the full course in about a month of daily classes.'],
-    ['quva', 'Research Intern', 'Jul – Sep 2022', 'QUVA Lab · Amsterdam&nbsp;(NL)',
-      'I worked with <a href="https://amlab.science.uva.nl/people/GabrieleCesa/">Gabriele Cesa</a> on steerable equivariant transformers at QUVA, a joint lab of Qualcomm and the University of Amsterdam.'],
-    ['math', 'Mathematics Teacher', 'Feb 2019 – May 2021', '<a href="https://www.sslleiden.nl/">Stichting Studiebegeleiding Leiden</a> · Leiden&nbsp;(NL)',
-      'I taught mathematics at SSL, the Netherlands’ foremost centre for exam preparation.']
-  ]],
-  ['Education', [
-    ['uva', 'PhD in Artificial Intelligence', '2023 – present', 'University of Amsterdam · Amsterdam&nbsp;(NL)', phdDescription],
+      phdDescription, [
+        ['cusp', 'Research Intern', 'Mar – Aug 2026', '<a href="https://www.cusp.ai/">CuspAI</a> · Cambridge&nbsp;(UK) &amp; Amsterdam&nbsp;(NL)',
+          'I worked on joint foundation models for text and materials.'],
+        ['aims', 'Visiting Lecturer', 'March 2025', '<a href="https://ai.aims.ac.za/courses-2024-5">African Institute for Mathematical Sciences (AIMS)</a> · Cape&nbsp;Town&nbsp;(SA)',
+          '<a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and I taught <em>Deep Generative Models and Generative AI</em> in the AI for Science master’s programme. We covered the full course in about a month of daily classes.']
+      ]],
     ['uva', 'MSc in Artificial Intelligence (Cum Laude, Honors)', '2021–2023', 'University of Amsterdam · Amsterdam&nbsp;(NL)',
-      'I worked on geometric and topological deep learning with Erik Bekkers&nbsp;(UvA), Francesco Di Giovanni&nbsp;(Oxford), and Michael Bronstein&nbsp;(Oxford). I also built <a href="https://www.math4.ai/">Math4AI</a>, a math resource for students getting started in AI research.'],
+      'I worked on geometric and topological deep learning with <a href="https://www.uva.nl/en/profile/e.j.bekkers">Erik Bekkers</a>&nbsp;(UvA), <a href="https://francescodgv.github.io/">Francesco Di Giovanni</a>&nbsp;(Oxford), and <a href="https://www.cs.ox.ac.uk/people/michael.bronstein/">Michael Bronstein</a>&nbsp;(Oxford). I also built <a href="https://www.math4.ai/">Math4AI</a>, a math resource for students getting started in AI research.', [
+        ['quva', 'Research Intern', 'Jul – Sep 2022', 'QUVA Lab · Amsterdam&nbsp;(NL)',
+          'I worked with <a href="https://amlab.science.uva.nl/people/GabrieleCesa/">Gabriele Cesa</a> on steerable equivariant transformers at QUVA, a joint lab of Qualcomm and the University of Amsterdam.']
+      ]],
     ['uu', 'BSc in Artificial Intelligence (Cum Laude, Honors)', '2018–2021', 'Utrecht University · Utrecht&nbsp;(NL)',
-      'For my thesis, I studied sparse low-rank matrix decomposition for causal models under the supervision of Dr&nbsp;Thijs van Ommen&nbsp;(UU). I specialized in computer science, minored in mathematics, and chaired the AI curriculum committee for two years.']
+      'For my thesis, I studied sparse low-rank matrix decomposition for causal models under the supervision of Dr&nbsp;<a href="https://www.uu.nl/staff/MOmmen">Thijs van Ommen</a>&nbsp;(UU). I specialized in computer science, minored in mathematics, and chaired the AI curriculum committee for two years.', [
+        ['math', 'Mathematics Teacher', 'Feb 2019 – May 2021', '<a href="https://www.sslleiden.nl/">Stichting Studiebegeleiding Leiden</a> · Leiden&nbsp;(NL)',
+          'I taught mathematics at SSL, preparing secondary school students for their final exams.']
+      ]]
   ]],
   ['Awards', [
-    ['fellowship', '<a href="https://blog.google/company-news/outreach-and-initiatives/google-org/phd-fellows-2026/">Google PhD Fellowship</a>', '2026', 'Machine Learning and ML Foundations'],
+    ['fellowship', '<a href="https://research.google/programs-and-events/phd-fellowship/recipients/#:~:text=Floor%20Eijkelboom">Google PhD Fellowship</a>', '2026', 'Machine Learning and ML Foundations'],
     ['review', 'Reviewer awards', '', '<span>ICML 2026 Gold Reviewer</span> <span>NeurIPS 2025 Top Reviewer</span>']
   ]]
 ];
@@ -61,28 +61,55 @@ function marker(key) {
   return `<span aria-hidden="true" class="cv-marker marker-${key}">${icon}</span>`;
 }
 
-export function profilePages(scholar) {
+export function profilePages(scholar, email, origin) {
   const section = (name, body, note = '') => `<section class="section-grid"><div class="section-label"><h2 class="section-title">${name}</h2>${note}</div><div>${body}</div></section>`;
-  const resume = cv.map(([name, rows]) => section(name, rows.map(([icon, title, dates, detail, note]) =>
-    `<article class="cv-entry cv-item${name === 'Awards' ? '' : ' timeline-item'}">
+  function entry([icon, title, dates, detail, note, roles], timeline, nested = false) {
+    const heading = nested ? 'h4' : 'h3';
+    const children = roles ? `
+      <div class="cv-roles" role="group" aria-label="Roles during my ${title.split(' ')[0]}">
+        ${roles.map(role => entry(role, false, true)).join('\n')}
+      </div>` : '';
+    return `<article class="cv-entry cv-item${timeline ? ' timeline-item' : ''}">
       ${marker(icon)}
-      <div class="entry-heading"><h3>${title}</h3>${dates ? `<span class="date">${dates}</span>` : ''}</div>
-      <p class="cv-detail">${detail}</p>${note ? `<p class="note">${note}</p>` : ''}
-    </article>`).join('\n'))).join('\n');
+      <div class="entry-heading"><${heading}>${title}</${heading}>${dates ? `<span class="date">${dates}</span>` : ''}</div>
+      <p class="cv-detail">${detail}</p>${note ? `<p class="note">${note}</p>` : ''}${children}
+    </article>`;
+  }
+  const resume = cv.map(([name, rows]) =>
+    section(name, rows.map(row => entry(row, name !== 'Awards')).join('\n'))
+  ).join('\n');
 
   const published = papers.filter(p => p.status !== 'Preprint');
   const preprints = papers.filter(p => p.status === 'Preprint');
-  const publications = section('Publications', `
-    ${published.map(publication).join('\n')}
-    <h3 class="preprints">Preprints</h3>
-    ${preprints.map(publication).join('\n')}
-    <a class="scholar-link" href="${scholar}">Google Scholar ↗</a>`, `<p class="contribution-note"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Equal advising</span></p>`);
+  const credits = `<p class="contribution-note"><span><sup>*</sup> Equal contribution</span><span><sup>†</sup> Equal advising</span></p>`;
+  const paperList = (heading) => section(heading, published.map(publication).join('\n'), credits)
+    + section('Preprints', preprints.map(publication).join('\n'));
+  const printHeader = `<div class="print-only print-header">Floor Eijkelboom
+    <p><a href="mailto:${email}">${email}</a> · <a href="${origin}/">${new URL(origin).host}</a></p>
+  </div>`;
 
   return [
-    ['resume', 'Résumé', 'Experience, education, awards and publications.', `
-      <div class="page-heading"><h1>Résumé</h1>
-      <div class="cv-downloads"><a href="https://www.linkedin.com/in/flooreijkelboom/">LinkedIn ↗</a><button type="button" class="print-cv" onclick="window.print()">Print or save PDF</button></div></div>
+    ['resume', 'CV', 'Experience, education and awards.', `
+      ${printHeader}
+      <div class="page-heading"><h1>CV</h1>
+        <div class="cv-downloads">
+          <a href="/publications/">Publications</a>
+          <a href="mailto:${email}">Email</a>
+          <a href="https://www.linkedin.com/in/flooreijkelboom/">LinkedIn ↗</a>
+          <button type="button" class="print-cv" onclick="window.print()">Print or save PDF</button>
+        </div>
+      </div>
       ${resume}
-      ${publications}`]
+      <div class="print-only">${paperList('Publications')}</div>`],
+    ['publications', 'Publications', 'Research papers and preprints by Floor Eijkelboom and collaborators.', `
+      ${printHeader}
+      <div class="page-heading"><h1>Publications</h1>
+        <div class="cv-downloads">
+          <a href="/resume/">CV</a>
+          <a href="${scholar}">Google Scholar ↗</a>
+          <a href="mailto:${email}">Email</a>
+        </div>
+      </div>
+      ${paperList('Papers')}`]
   ];
 }

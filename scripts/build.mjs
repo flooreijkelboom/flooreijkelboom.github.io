@@ -7,16 +7,17 @@ const root = new URL('../', import.meta.url);
 const out = new URL('dist/', root);
 await mkdir(new URL('assets/', out), {recursive:true});
 await copyFile(new URL('picture.png', root), new URL('assets/picture.png', out));
-const assetVersions = Object.fromEntries(await Promise.all(['style.css', 'theme.js', 'fonts.css', 'picture.png'].map(async name => [name, createHash('sha256').update(await readFile(new URL(`assets/${name}`, out))).digest('hex').slice(0, 10)])));
+const assetVersions = Object.fromEntries(await Promise.all(['style.css', 'theme.js', 'fonts.css', 'picture.webp'].map(async name => [name, createHash('sha256').update(await readFile(new URL(`assets/${name}`, out))).digest('hex').slice(0, 10)])));
 const urlArgument = process.argv.indexOf('--site-url');
 const origin = (urlArgument > -1 ? process.argv[urlArgument + 1] : process.env.SITE_URL || 'https://flooreijkelboom.github.io').replace(/\/$/, '');
+const email = 'eijkelboomfloor@gmail.com';
 export const scholar = 'https://scholar.google.com/citations?user=jCWo5lUAAAAJ&hl=en';
 const escape = (value) => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const favicon = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FFFFFF"/><text x="12" y="48" font-family="Georgia,serif" font-size="48" fill="#205EA6">f.</text></svg>');
 
 function shell(page, title, description, content) {
   const path = page === 'main' ? '/' : `/${page}/`;
-  const inner = page === 'resume';
+  const inner = page === 'resume' || page === 'publications';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -31,7 +32,14 @@ function shell(page, title, description, content) {
   <meta property="og:title" content="${escape(title)}">
   <meta property="og:description" content="${escape(description)}">
   <meta property="og:url" content="${origin}${path}">
+  <meta property="og:image" content="${origin}/assets/picture.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1254">
+  <meta property="og:image:height" content="1254">
+  <meta property="og:image:alt" content="Floor Eijkelboom at Mount Bromo, Indonesia">
   <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="${origin}/assets/picture.png">
+  <meta name="twitter:image:alt" content="Floor Eijkelboom at Mount Bromo, Indonesia">
   <link rel="icon" type="image/svg+xml" href="${favicon}">
   <script src="/assets/theme.js?v=${assetVersions['theme.js']}"></script>
   <link rel="stylesheet" href="/assets/fonts.css?v=${assetVersions['fonts.css']}">
@@ -57,19 +65,21 @@ function shell(page, title, description, content) {
 
 const home = `<section class="home-intro" aria-labelledby="name">
   <div class="home-copy">
-    <p class="eyebrow">Generative &amp; Foundation Models</p>
+    <p class="eyebrow">Physics &amp; Machine Learning</p>
     <h1 id="name">Floor Eijkelboom</h1>
-    <p class="bio">I’m a Member of Technical Staff at <a href="https://www.prometheus.ai/">Prometheus</a> and a PhD candidate at the University of Amsterdam, where I work on generative modeling with <a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and <a href="https://amlab.science.uva.nl/people/MaxWelling/">Max Welling</a>. I’m interested in ideas that travel between physics and machine learning — using insights from physics to build and understand generative models, and in turn using those models to study the physical world.</p>
-    <p class="bio">During my PhD, I developed variational flow matching, which extends flow matching to discrete data such as text and molecules. That line of work has since found its way into flow-based foundation models for continuous language modeling (e.g., <a href="https://bfl.ai/research/flung">FLUNG-8B</a>) and picked up a <a href="https://blog.google/company-news/outreach-and-initiatives/google-org/phd-fellows-2026/">Google PhD Fellowship</a> in 2026. I also interned at <a href="https://www.cusp.ai/">CuspAI</a>, working on joint models of text and materials.</p>
-    <ul class="profile-links" aria-label="Profiles">
-      <li><a href="/resume/">Résumé</a></li>
+    <p class="bio">I’m a Member of Technical Staff at <a href="https://www.prometheus.ai/">Prometheus</a>, where I work on foundation models for physics and engineering. I’m also a PhD candidate at the University of Amsterdam with <a href="https://jwvdm.github.io/">Jan-Willem van de Meent</a> and <a href="https://amlab.science.uva.nl/people/MaxWelling/">Max Welling</a>. I’m interested in ideas that travel between physics and machine learning — using insights from physics to build and understand generative models, and in turn using those models to study the physical world.</p>
+    <p class="bio">During my PhD, I developed variational flow matching, which recasts flow matching as variational inference and naturally extends it to discrete data such as text and molecular graphs. That work has since found its way into language models like Black Forest Labs’ <a href="https://bfl.ai/research/flung">FLUNG-8B</a>. In 2026, my work picked up a <a href="https://research.google/programs-and-events/phd-fellowship/recipients/#:~:text=Floor%20Eijkelboom">Google PhD Fellowship</a>. I also interned at <a href="https://www.cusp.ai/">CuspAI</a>, working on joint models of text and materials.</p>
+    <ul class="profile-links" aria-label="Research and contact">
+      <li><a href="/publications/">Publications</a></li>
+      <li><a href="/resume/">CV</a></li>
       <li><a href="${scholar}">Google Scholar</a></li>
+      <li><a href="mailto:${email}">Email</a></li>
       <li><a href="https://x.com/FEijkelboom">X</a></li>
     </ul>
   </div>
   <figure class="portrait">
     <div class="portrait-frame">
-      <img src="/assets/picture.png?v=${assetVersions['picture.png']}" width="1254" height="1254" alt="Floor Eijkelboom outdoors in a mountainous landscape" fetchpriority="high">
+      <img src="/assets/picture.webp?v=${assetVersions['picture.webp']}" width="800" height="800" alt="Floor Eijkelboom outdoors in a mountainous landscape" fetchpriority="high">
     </div>
     <figcaption lang="id">di Gunung Bromo</figcaption>
   </figure>
@@ -78,7 +88,7 @@ const home = `<section class="home-intro" aria-labelledby="name">
 await mkdir(out, {recursive:true});
 await writeFile(new URL('index.html', out), shell('main', 'Floor Eijkelboom', 'Floor Eijkelboom is a Member of Technical Staff at Prometheus and a PhD candidate in generative modeling at the University of Amsterdam.', home));
 
-const pages = profilePages(scholar);
+const pages = profilePages(scholar, email, origin);
 for (const [slug, title, description, body] of pages) {
   const dir = new URL(slug + '/', out);
   await mkdir(dir, {recursive:true});

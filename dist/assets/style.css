@@ -133,10 +133,16 @@ main { flex: 1; }
   .home-copy .eyebrow { order: 0; margin: 0 0 -.85rem; font-size: .8125rem; }
   .home-copy h1 { order: 1; font-size: clamp(2.35rem, 10.8vw, 3.2rem); }
   .portrait { order: 2; align-self: center; width: clamp(9rem, 40vw, 11rem); margin: -.25rem 0; }
-  .bio { order: 3; font-size: 1rem; line-height: 1.8; margin-top: 0; text-align: justify; text-align-last: left; hyphens: auto; }
+  .bio { order: 3; font-size: 1rem; line-height: 1.8; margin-top: 0; text-align: left; hyphens: auto; }
   .currently { order: 4; margin-top: -.5rem; }
-  .profile-links { order: 5; gap: .5rem 1.5rem; margin-top: -.4rem; }
+  .profile-links { order: 5; gap: 0 clamp(.65rem, 3vw, 1.5rem); margin-top: -.4rem; }
   .research-link { order: 6; align-self: flex-start; margin-top: -.45rem; }
+}
+@media (max-width: 420px) {
+  .profile-links a { font-size: .875rem; }
+}
+@media (max-width: 360px) {
+  .profile-links { column-gap: 1.25rem; }
 }
 @media (max-width: 600px) {
   .site-wrap { width: calc(100% - 2.75rem); }
@@ -177,13 +183,14 @@ main { flex: 1; }
   .cv-downloads { display: none; }
 }
 
-/* Résumé */
+/* Résumé and publications */
+.print-only { display: none; }
 .inner-header { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding-top: 2rem; }
 .inner-header .home-link { color: var(--muted); text-decoration: none; font-size: .94rem; }
 .inner-header .home-link:hover { color: var(--accent); }
 .inner-header a { white-space: nowrap; }
 .profile-page .page-heading { margin: 3.25rem 0 2.75rem; }
-.profile-page .cv-downloads { margin-top: .5rem; gap: 1.5rem; }
+.profile-page .cv-downloads { margin-top: .5rem; gap: .6rem 1.5rem; }
 .profile-page .section-grid { display: block; padding: 2.3rem 0; }
 .profile-page .section-label {
   display: flex;
@@ -213,16 +220,19 @@ main { flex: 1; }
   .profile-page .section-label { margin-bottom: 1.25rem; }
 }
 @media print {
-  .page-resume .inner-header, .page-resume .profile-page .page-heading, .page-resume footer { display: none; }
-  .page-resume .site-wrap { width: 100%; }
-  .page-resume main::before { content: 'Floor Eijkelboom'; display: block; font: 24pt var(--serif); margin-bottom: 12pt; }
-  .page-resume .section-grid { padding: 10pt 0; }
-  .page-resume .section-label { margin-bottom: 8pt; }
-  .page-resume .profile-page .cv-entry + .cv-entry { margin-top: 7pt; }
-  .page-resume .profile-page .cv-entry p, .page-resume .profile-page .date { font-size: 9pt; line-height: 1.3; }
-  .page-resume .profile-page .cv-entry h3 { font-size: 10.5pt; }
-  .page-resume .profile-page .section-title { font-size: 14pt; }
-  .page-resume .entry-heading { flex-direction: row; align-items: baseline; }
+  :is(.page-resume, .page-publications) .inner-header, :is(.page-resume, .page-publications) .profile-page .page-heading, :is(.page-resume, .page-publications) footer { display: none; }
+  :is(.page-resume, .page-publications) .site-wrap { width: 100%; }
+  .print-only { display: block; }
+  .print-header { font: 24pt var(--serif); margin-bottom: 12pt; }
+  .print-header p { font: 10pt/1.5 var(--sans); margin-top: 4pt; }
+  .print-header a { text-decoration: none; }
+  :is(.page-resume, .page-publications) .section-grid { padding: 10pt 0; }
+  :is(.page-resume, .page-publications) .section-label { margin-bottom: 8pt; }
+  :is(.page-resume, .page-publications) .profile-page .cv-entry + .cv-entry { margin-top: 7pt; }
+  :is(.page-resume, .page-publications) .profile-page .cv-entry p, :is(.page-resume, .page-publications) .profile-page .date { font-size: 9pt; line-height: 1.3; }
+  :is(.page-resume, .page-publications) .profile-page .cv-entry h3 { font-size: 10.5pt; }
+  :is(.page-resume, .page-publications) .profile-page .section-title { font-size: 14pt; }
+  :is(.page-resume, .page-publications) .entry-heading { flex-direction: row; align-items: baseline; }
 }
 
 /* Publication titles and venues follow the same columns as résumé entries. */
@@ -240,16 +250,16 @@ main { flex: 1; }
   .publication .date small { display: inline; margin-left: .55em; font-size: inherit; }
 }
 @media print {
-  .page-resume .publication h3 a { text-decoration: none; }
-  .page-resume .publication .byline { margin-top: 2pt; }
-  .page-resume .preprints { margin: 10pt 0; padding-top: 8pt; font-size: 13pt; }
+  :is(.page-resume, .page-publications) .publication h3 a { text-decoration: none; }
+  :is(.page-resume, .page-publications) .publication .byline { margin-top: 2pt; }
+  :is(.page-resume, .page-publications) .preprints { margin: 10pt 0; padding-top: 8pt; font-size: 13pt; }
 }
 
 .publication .byline sup, .contribution-note sup {
   font-size: .86em; line-height: 0; vertical-align: .32em; color: var(--ink); font-weight: 600;
 }
 .publication .byline sup { margin-left: .06em; }
-.section-label .contribution-note { display: flex; flex-wrap: wrap; gap: .1rem 1.15rem; }
+.profile-page .section-label .contribution-note { display: flex; flex-wrap: wrap; gap: .1rem 1.15rem; }
 .contribution-note span { white-space: nowrap; }
 @media print {
   .section-label .contribution-note { font-size: 8pt; }
@@ -324,4 +334,26 @@ main { flex: 1; }
   .cv-item { --mark: 22pt; --gutter: 8pt; }
   .timeline-item::after { display: none; }
   .cv-marker { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* Roles held during a degree sit inside its timeline entry. */
+.cv-roles { margin-top: 1.35rem; }
+.cv-roles .cv-item { --mark: 2rem; --gutter: .8rem; --spacing: 1.15rem; }
+.cv-roles h4 {
+  margin: 0;
+  color: var(--ink);
+  font: 500 1rem/1.5 var(--sans);
+  letter-spacing: -.01em;
+}
+.profile-page .cv-roles .cv-detail { font-size: .94rem; }
+.profile-page .cv-roles .note { margin-top: .2rem; }
+@media screen and (max-width: 550px) {
+  .cv-roles .cv-item { --mark: 1.6rem; --gutter: .6rem; }
+  .cv-roles .cv-marker { top: .05rem; }
+  .profile-page .cv-roles .note { margin-inline-start: calc(-1 * (var(--mark) + var(--gutter))); margin-top: .45rem; }
+}
+@media print {
+  .cv-roles { margin-top: 7pt; }
+  .cv-roles .cv-item { --mark: 16pt; --gutter: 6pt; }
+  .cv-roles h4 { font-size: 10pt; }
 }

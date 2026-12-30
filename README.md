@@ -9,7 +9,7 @@ Use Node.js 22 or later.
 
 - Edit the homepage content in `scripts/build.mjs`.
 - Edit the styling in `dist/assets/style.css`, fonts in `dist/assets/fonts.css`, and theme behavior in `dist/assets/theme.js`.
-- Replace `picture.png` to update the portrait.
+- Replace `picture.png` for social previews and regenerate the homepage portrait with `cwebp -resize 800 800 -m 6 -sharp_yuv -q 92 picture.png -o dist/assets/picture.webp`.
 
 The CSS, JavaScript, and fonts in `dist/assets/` are source files; keep them when rebuilding.
 
