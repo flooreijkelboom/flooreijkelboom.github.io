@@ -35,7 +35,7 @@ const cv = [
           'I worked with <a href="https://amlab.science.uva.nl/people/GabrieleCesa/">Gabriele Cesa</a> on steerable equivariant transformers at QUVA, a joint lab of Qualcomm and the University of Amsterdam.']
       ]],
     ['uu', 'BSc in Artificial Intelligence (Cum Laude, Honors)', '2018–2021', 'Utrecht University · Utrecht&nbsp;(NL)',
-      'For my thesis, I studied sparse low-rank matrix decomposition for causal models under the supervision of Dr&nbsp;<a href="https://www.uu.nl/staff/MOmmen">Thijs van Ommen</a>&nbsp;(UU). I specialized in computer science, minored in mathematics, and chaired the AI curriculum committee for two years.', [
+      'For my thesis, I studied sparse low-rank matrix decomposition for causal models under the supervision of <a href="https://www.uu.nl/staff/MOmmen">Thijs van Ommen</a>&nbsp;(UU). I specialized in computer science, minored in mathematics, and chaired the AI curriculum committee for two years.', [
         ['math', 'Mathematics Teacher', 'Feb 2019 – May 2021', '<a href="https://www.sslleiden.nl/">Stichting Studiebegeleiding Leiden</a> · Leiden&nbsp;(NL)',
           'I taught mathematics at SSL, preparing secondary school students for their final exams.']
       ]]
